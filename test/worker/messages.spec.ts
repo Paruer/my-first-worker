@@ -31,7 +31,7 @@ it('retrieves a newly created message by its generated ID', async () => {
   const input: MessageData = { from: 'Navigator', message: 'Course plotted.' };
   const created = await store.create(input);
 
-  const found = await store.find(created);
+  const found = await store.find(created.id);
 
   expect(created.id).toEqual(expect.any(Number));
   assert.isDefined(found);

@@ -21,7 +21,7 @@ it('starts at zero and displays the latest reply after each call', async () => {
   expect(await screen.findByText('Second reply')).toBeDefined();
   expect(screen.queryByText('First reply')).toBeNull();
   expect(screen.getByText('Count: 2')).toBeDefined();
-  expect(fetch.mock.calls.map(([url]) => url)).toEqual(['/api/message', '/api/message']);
+  expect(fetch.mock.calls.map(([url]) => url)).toEqual(['/api/hello', '/api/hello']);
 });
 
 it('disables the button while waiting and allows retry after a network failure', async () => {

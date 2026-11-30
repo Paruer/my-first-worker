@@ -5,7 +5,7 @@ import worker from '../../src/worker';
 
 describe('Hello World worker', () => {
   it('responds with Hello World! (unit style)', async () => {
-    const request = new Request('http://example.com/api/message');
+    const request = new Request('http://test.foo/api/hello');
     // Create an empty context to pass to `worker.fetch()`.
     const ctx = createExecutionContext();
     const response = await worker.fetch(request, env, ctx);
@@ -15,7 +15,7 @@ describe('Hello World worker', () => {
   });
 
   it('responds with Hello World! (integration style)', async () => {
-    const response = await SELF.fetch('http://example.com/api/message');
+    const response = await SELF.fetch('http://test.foo/api/hello');
     expect(await response.text()).toMatchInlineSnapshot(`"Hello World!"`);
   });
 });

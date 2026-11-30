@@ -5,7 +5,7 @@
     state.count += 1;
     state.pending = true;
     try {
-      const response = await fetch('/api/message', { cache: 'no-store' });
+      const response = await fetch('/api/hello', { cache: 'no-store' });
       state.response = await response.text();
     } catch {
       state.response = 'Could not reach the Worker.';

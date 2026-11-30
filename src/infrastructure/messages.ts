@@ -20,8 +20,12 @@ export function messageStore(binding: D1Database) {
       return record;
     },
 
-    async find(record: MessageRecord): Promise<MessageRecord | undefined> {
-      return db.select().from(messages).where(eq(messages.id, record.id)).get();
+    async list(): Promise<MessageRecord[]> {
+      return db.select().from(messages).orderBy(messages.id).all();
+    },
+
+    async find(id: number): Promise<MessageRecord | undefined> {
+      return db.select().from(messages).where(eq(messages.id, id)).get();
     },
   };
 }
